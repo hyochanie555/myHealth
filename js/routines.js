@@ -136,7 +136,7 @@ const EXERCISES_MON_UPPER = [
   }
 ];
 
-// --- 화요일 : 하체 A (대퇴사두 & 스쿼트 중심 / 총 17세트) ---
+// --- 화요일 : 하체 A (전면 & 균형 / 총 20세트) ---
 const EXERCISES_TUE_LOWER = [
   {
     id: "tue_warmup",
@@ -158,11 +158,11 @@ const EXERCISES_TUE_LOWER = [
     alternative: "",
     machineId: "m23",
     target: "대퇴사두 (무릎 웜업 및 선피로)",
-    setsReps: "3세트 × 15회",
+    setsReps: "3세트 × 15~20회",
     restSec: 60,
     targetRpe: "7.5",
     categoryRole: "선피로 & 웜업",
-    tip: "무릎 관절 부담을 줄이며 허벅지 앞쪽 자극을 깨우기. 올릴 때 1초 정지 후 천천히 이완.",
+    tip: "선피로 목적, 무릎 관절 웜업 느낌으로 가볍게 시작",
     youtubeQuery: "레그익스텐션 무릎 안아프게 자세"
   },
   {
@@ -173,71 +173,69 @@ const EXERCISES_TUE_LOWER = [
     machineId: "m30",
     customImage: FITNESS_IMAGES.smithSquat,
     target: "대퇴사두 & 둔근 메인",
-    setsReps: "4세트 × 8~10회",
+    setsReps: "4세트 × 8~12회",
     restSec: 90,
     targetRpe: "8.5",
     isMain: true,
     categoryRole: "메인 다관절",
-    tip: "발을 바벨보다 반 보 정도 앞에 두고 허리를 곧게 펴며 깊게 앉습니다. 뒤꿈치로 발판을 밀며 일어섭니다.",
+    tip: "메인 운동, 허리 중립 유지하며 통제 가능한 무게로 진행",
     youtubeQuery: "스미스머신 스쿼트 자세 발위치"
   },
   {
     id: "tue_l3",
     order: "3",
-    name: "뉴텍 레그 프레스 (or 시티드 레그 프레스)",
-    alternative: "렉스코 파워 레그 프레스",
-    machineId: "m31",
-    target: "대퇴사두 고립 부하 (하체 볼륨)",
-    setsReps: "4세트 × 10~12회",
+    name: "뉴텍 시티드 레그프레스",
+    alternative: "뉴텍 파워 레그프레스",
+    machineId: "m22",
+    target: "허벅지 전반 · 둔근 (고립 부하)",
+    setsReps: "4세트 × 10~15회",
     restSec: 90,
     targetRpe: "8.5",
     categoryRole: "보조 다관절",
-    tip: "엉덩이를 시트에 밀착하고 발판 중간에 발을 두고 힘차게 밀기. 무릎을 완전히 펴서 잠그지 마세요.",
-    youtubeQuery: "레그프레스 발위치 무릎 자극"
+    tip: "발판 가운데 위치, 무릎이 안쪽으로 모이지 않게 주의",
+    youtubeQuery: "시티드 레그프레스 발위치 자극"
   },
   {
     id: "tue_l4",
     order: "4",
-    name: "뉴텍 라잉 레그 컬",
+    name: "뉴텍 라잉 레그컬",
     alternative: "",
     machineId: "m24",
-    target: "햄스트링 (길항근 밸런스)",
+    target: "허벅지 뒤 (햄스트링 길항 밸런스)",
     setsReps: "3세트 × 12~15회",
     restSec: 60,
     targetRpe: "8.0",
     categoryRole: "단일관절 고립",
-    tip: "반동 없이 발뒤꿈치를 엉덩이 쪽으로 접고 천천히 이완. 골반이 패드에서 뜨지 않게 주의.",
+    tip: "반동 없이 햄스트링 수축에 집중, 허리 들림 주의",
     youtubeQuery: "라잉 레그컬 햄스트링 자극 팁"
   },
   {
     id: "tue_l5",
     order: "5",
-    name: "뉴텍 힙 어브덕션 (엉덩이 바깥쪽 벌리는)",
+    name: "뉴텍 힙 어브덕션",
     alternative: "렉스코 링크 아웃타이",
     machineId: "m26",
-    target: "둔근 바깥쪽 & 골반 안정 (중둔근)",
-    setsReps: "3세트 × 15회",
-    restSec: 45,
+    target: "엉덩이 옆 (중둔근 & 골반 안정)",
+    setsReps: "3세트 × 15~20회",
+    restSec: 60,
     targetRpe: "8.5",
     categoryRole: "단일관절 고립",
-    tip: "상체를 살짝 앞으로 숙여 엉덩이 바깥쪽 자극을 느끼며 패드를 힘차게 벌립니다.",
+    tip: "상체를 살짝 앞으로 숙이면 중둔근 자극 극대화",
     youtubeQuery: "힙어브덕션 머신 아웃타이 중둔근 자세"
   },
   {
     id: "tue_l6",
     order: "6",
-    name: "행잉 레그 레이즈 (서서 다리 올리기)",
-    alternative: "행잉 니 레이즈 / 캡틴스 체어",
-    machineId: null,
-    customImage: FITNESS_IMAGES.hangingLegRaise,
-    target: "하복직근 (아랫배 강력 코어)",
-    setsReps: "3세트 × 12~15회",
-    restSec: 45,
+    name: "뉴텍 힙 어덕션",
+    alternative: "",
+    machineId: "m26",
+    target: "허벅지 안쪽 (내전근 탄력)",
+    setsReps: "3세트 × 15~20회",
+    restSec: 60,
     targetRpe: "8.0",
-    isBodyweight: true,
-    categoryRole: "맨몸 코어",
-    tip: "기구 손잡이(또는 팔꿈치 패드)에 몸을 단단히 지지하고 서서, 반동 없이 아랫배를 말아 올리듯 무릎/다리를 가슴 쪽으로 끌어올립니다.",
-    youtubeQuery: "행잉 레그레이즈 초보자 자세 행잉 니레이즈"
+    categoryRole: "단일관절 고립",
+    tip: "내전근 스트레칭 느끼며 천천히 모으기",
+    youtubeQuery: "힙어덕션 머신 내전근 운동 자세"
   }
 ];
 
@@ -366,7 +364,7 @@ const EXERCISES_THU_UPPER = [
   }
 ];
 
-// --- 금요일 : 하체 B (후면사슬 & 둔근/햄스트링 중심 / 총 17세트) ---
+// --- 금요일 : 하체 B (후면 & 둔근 / 총 20세트) ---
 const EXERCISES_FRI_LOWER = [
   {
     id: "fri_warmup",
@@ -388,88 +386,86 @@ const EXERCISES_FRI_LOWER = [
     alternative: "스미스머신 루마니안 데드리프트",
     machineId: "m25",
     customImage: FITNESS_IMAGES.deadlift,
-    target: "후면사슬 (햄스트링 / 둔근 / 기립근)",
-    setsReps: "4세트 × 8~10회",
+    target: "후면 사슬 전반 (둔근 · 햄스트링 · 기립근)",
+    setsReps: "4세트 × 8~12회",
     restSec: 90,
     targetRpe: "8.0",
     isMain: true,
     categoryRole: "메인 다관절",
-    tip: "가슴을 활짝 펴고 코어를 단단히 잡은 채 고관절을 뒤로 접어 바벨을 정강이까지 내렸다가 둔근과 햄스트링 힘으로 힘차게 일어섭니다.",
+    tip: "메인 운동, 허리가 말리지 않는 가동 범위까지만 내려가기",
     youtubeQuery: "루마니안 데드리프트 자세 둔근"
   },
   {
     id: "fri_l2",
     order: "2",
-    name: "뉴텍 레그 프레스 (발판 상단 둔근 타깃)",
-    alternative: "렉스코 파워 레그 프레스",
-    machineId: "m31",
-    target: "둔근 & 대퇴이두(햄스트링) 집중",
-    setsReps: "4세트 × 10~12회",
+    name: "부티빌더 힙쓰러스트",
+    alternative: "뉴텍 힙쓰러스트",
+    machineId: "m27",
+    target: "엉덩이 극대화 · 힙업 · 둔근 볼륨",
+    setsReps: "4세트 × 10~15회",
     restSec: 90,
     targetRpe: "8.5",
     categoryRole: "보조 다관절",
-    tip: "발을 발판 상단에 어깨너비로 올려 뒤꿈치로 밀어냅니다. 둔근과 햄스트링에 자극이 집중됩니다.",
-    youtubeQuery: "레그프레스 발판 상단 둔근 자극"
+    tip: "정점에서 엉덩이 꽉 조이며 1초 정지, 허리 과신전 금지",
+    youtubeQuery: "부티빌더 힙쓰러스트 머신 자세"
   },
   {
     id: "fri_l3",
     order: "3",
-    name: "뉴텍 라잉 레그 컬",
-    alternative: "",
-    machineId: "m24",
-    target: "햄스트링 수축 피크",
-    setsReps: "3세트 × 12회",
-    restSec: 60,
+    name: "뉴텍 파워 레그프레스",
+    alternative: "렉스코 파워 레그 프레스",
+    machineId: "m31",
+    target: "하체 전반 · 둔근 & 대퇴이두",
+    setsReps: "3세트 × 10~15회",
+    restSec: 90,
     targetRpe: "8.5",
-    categoryRole: "단일관절 고립",
-    tip: "반동 없이 발뒤꿈치를 엉덩이 쪽으로 접고 천천히 이완. 골반이 패드에서 뜨지 않게 주의.",
-    youtubeQuery: "라잉 레그컬 햄스트링 자극 팁"
+    categoryRole: "보조 다관절",
+    tip: "발판 가운데 위치, 엉덩이가 패드에서 뜨지 않게 조절",
+    youtubeQuery: "파워 레그프레스 발위치 자극"
   },
   {
     id: "fri_l4",
     order: "4",
-    name: "뉴텍 힙 어덕션 (허벅지 안쪽 모으는)",
+    name: "뉴텍 라잉 레그컬",
     alternative: "",
-    machineId: "m26",
-    target: "허벅지 안쪽 (내전근 탄력)",
-    setsReps: "3세트 × 15회",
-    restSec: 45,
-    targetRpe: "8.0",
+    machineId: "m24",
+    target: "햄스트링 수축 & 네거티브 이완",
+    setsReps: "3세트 × 12~15회",
+    restSec: 60,
+    targetRpe: "8.5",
     categoryRole: "단일관절 고립",
-    tip: "허벅지 안쪽 힘으로 패드를 지그시 모으고 천천히 버티며 이완합니다. 모으는 동작에 집중!",
-    youtubeQuery: "힙어덕션 머신 내전근 운동 자세"
+    tip: "화요일보다 조금 더 천천히 네거티브(내리는 동작) 신경 쓰기",
+    youtubeQuery: "라잉 레그컬 햄스트링 자극 팁"
   },
   {
     id: "fri_l5",
     order: "5",
-    name: "백익스텐션 (허리 기립근 & 둔근)",
-    alternative: "45도 하이퍼 익스텐션",
-    machineId: null,
-    customImage: FITNESS_IMAGES.backExtension,
-    target: "둔근 / 기립근 자극 위주 (맨몸)",
-    setsReps: "3세트 × 15회",
-    restSec: 45,
-    targetRpe: "7.5",
-    isBodyweight: true,
-    categoryRole: "맨몸 코어",
-    tip: "패드를 골반 바로 아래 맞추고, 맨몸으로 일직선이 될 때까지만 기립근과 둔근 힘으로 수축합니다.",
-    youtubeQuery: "백익스텐션 허리 기립근 엉덩이 자세"
+    name: "뉴텍 힙 어덕션",
+    alternative: "",
+    machineId: "m26",
+    target: "허벅지 안쪽 (내전근 탄력)",
+    setsReps: "3세트 × 15~20회",
+    restSec: 60,
+    targetRpe: "8.0",
+    categoryRole: "단일관절 고립",
+    tip: "무리한 고중량보다 정확한 가동 범위 위주",
+    youtubeQuery: "힙어덕션 머신 내전근 운동 자세"
   },
   {
     id: "fri_l6",
     order: "6",
-    name: "행잉 레그 레이즈 (서서 다리 올리기)",
-    alternative: "행잉 니 레이즈 / 캡틴스 체어",
+    name: "백익스텐션",
+    alternative: "45도 하이퍼 익스텐션",
     machineId: null,
-    customImage: FITNESS_IMAGES.hangingLegRaise,
-    target: "하복직근 (아랫배 강력 코어)",
+    customImage: FITNESS_IMAGES.backExtension,
+    target: "둔근 & 햄스트링 · 척추기립근",
     setsReps: "3세트 × 12~15회",
-    restSec: 45,
-    targetRpe: "8.0",
+    restSec: 60,
+    targetRpe: "7.5",
     isBodyweight: true,
-    categoryRole: "맨몸 코어",
-    tip: "기구 손잡이(또는 팔꿈치 패드)에 몸을 단단히 지지하고 서서, 반동 없이 아랫배를 말아 올리듯 무릎/다리를 가슴 쪽으로 끌어올립니다.",
-    youtubeQuery: "행잉 레그레이즈 초보자 자세 행잉 니레이즈"
+    categoryRole: "맨몸 후면사슬",
+    tip: "허리를 과하게 젖히지 말고 엉덩이·햄스트링 힘으로 일자로 올라오기",
+    youtubeQuery: "백익스텐션 허리 기립근 엉덩이 자세"
   }
 ];
 
@@ -570,16 +566,16 @@ const WEEKLY_ROUTINES = {
     estimatedTime: "약 50분",
     exercises: EXERCISES_MON_UPPER
   },
-  // 화요일 : 하체 A
+  // 화요일 : 하체 A (전면 & 균형)
   tue: {
     id: "tue",
     dayName: "화요일",
     dayShort: "화",
     dayNumber: 2,
     type: "lower",
-    title: "화요일 : 하체 A (대퇴사두 & 스쿼트 중심)",
-    subtitle: "대퇴사두 & 스쿼트 중심 · 6종목 17세트 (약 45분)",
-    estimatedTime: "약 45분",
+    title: "화요일 : 하체 A (전면 & 균형)",
+    subtitle: "대퇴사두 & 스쿼트 중심 · 6종목 20세트 (약 50분)",
+    estimatedTime: "약 50분",
     exercises: EXERCISES_TUE_LOWER
   },
   // 수요일 : 유산소 (인클라인 러닝)
@@ -606,16 +602,16 @@ const WEEKLY_ROUTINES = {
     estimatedTime: "약 50분",
     exercises: EXERCISES_THU_UPPER
   },
-  // 금요일 : 하체 B
+  // 금요일 : 하체 B (후면 & 둔근)
   fri: {
     id: "fri",
     dayName: "금요일",
     dayShort: "금",
     dayNumber: 5,
     type: "lower",
-    title: "금요일 : 하체 B (후면사슬 & 둔근/햄스트링 중심)",
-    subtitle: "데드리프트 & 둔근/햄스트링 · 6종목 17세트 (약 45분)",
-    estimatedTime: "약 45분",
+    title: "금요일 : 하체 B (후면 & 둔근)",
+    subtitle: "데드리프트 & 힙쓰러스트/둔근 · 6종목 20세트 (약 50분)",
+    estimatedTime: "약 50분",
     exercises: EXERCISES_FRI_LOWER
   },
   // 토요일 : 유산소 (트레드밀 인터벌)
@@ -663,12 +659,20 @@ const EXERCISE_BODY_PARTS = {
   // 하체
   "바벨스쿼트 (스미스 머신)": "하체",
   "루마니안 데드리프트": "하체",
-  "데드리프트 (힙쓰러스트)": "하체",
+  "부티빌더 힙쓰러스트": "하체",
+  "부티빌더 힙쓰러스트 (Booty Builder)": "하체",
+  "뉴텍 시티드 레그프레스": "하체",
+  "뉴텍 파워 레그프레스": "하체",
   "뉴텍 레그 익스텐션": "하체",
+  "뉴텍 라잉 레그컬": "하체",
+  "뉴텍 라잉 레그 컬": "하체",
+  "뉴텍 힙 어브덕션": "하체",
+  "뉴텍 힙 어덕션": "하체",
+  "백익스텐션": "하체",
+  "데드리프트 (힙쓰러스트)": "하체",
   "뉴텍 레그 프레스 (or 시티드 레그 프레스)": "하체",
   "뉴텍 레그 프레스 (발판 상단 둔근 타깃)": "하체",
   "프리모션 브이스쿼트 (or 뉴텍 V-스쿼트)": "하체",
-  "뉴텍 라잉 레그 컬": "하체",
   "뉴텍 힙 어덕션 (허벅지 안쪽 모으는)": "하체",
   "뉴텍 힙 어브덕션 (엉덩이 바깥쪽 벌리는)": "하체",
   "뉴텍 힙 어덕션 / 어브덕션 (or 링크 아웃타이)": "하체",
