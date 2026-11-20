@@ -158,8 +158,13 @@ function initDateAndDefaults() {
   AppState.todayDayKorean = KOREAN_DAY_NAMES[AppState.todayDayNumber];
   AppState.todayDayKey = getRoutineKeyForDay(AppState.todayDayNumber);
   
-  // 시작 시 오늘 요일의 루틴으로 기본 설정
-  AppState.selectedDay = AppState.todayDayKey;
+  // 사용자가 진행 중인 순서 루틴 유지 (저장된 값이 없으면 오늘 요일 가이드 기본값)
+  const savedActiveRoutine = localStorage.getItem("myhealth_active_routine_key");
+  if (savedActiveRoutine && WEEKLY_ROUTINES[savedActiveRoutine]) {
+    AppState.selectedDay = savedActiveRoutine;
+  } else {
+    AppState.selectedDay = AppState.todayDayKey;
+  }
 
   // 달력 연/월도 현재 날짜 기준으로 세팅
   AppState.calYear = now.getFullYear();
@@ -171,16 +176,16 @@ function initDateAndDefaults() {
   const todayDateStr = document.getElementById("todayDateStr");
   const todayRoutineName = document.getElementById("todayRoutineName");
 
-  if (todayBadge) todayBadge.textContent = `${AppState.todayDayKorean}요일`;
+  if (todayBadge) todayBadge.textContent = `오늘 (${AppState.todayDayKorean})`;
   if (todayDateStr) {
     todayDateStr.textContent = `${now.getFullYear()}. ${now.getMonth() + 1}. ${now.getDate()}`;
   }
   if (todayRoutineName) {
-    const routine = WEEKLY_ROUTINES[AppState.todayDayKey];
-    todayRoutineName.textContent = `오늘 추천: ${routine ? routine.dayName + ' ' + routine.subtitle : '운동하기'}`;
+    const curRoutine = WEEKLY_ROUTINES[AppState.selectedDay] || WEEKLY_ROUTINES[AppState.todayDayKey];
+    todayRoutineName.textContent = `진행 루틴: ${curRoutine ? curRoutine.title : '운동 선택'}`;
   }
 
-  // 오늘 요일 뱃지(dot) 활성화
+  // 오늘 요일 가이드 뱃지(dot) 활성화
   const dotId = `dot_${AppState.todayDayKey}`;
   const dotEl = document.getElementById(dotId);
   if (dotEl) dotEl.classList.remove("hidden");
@@ -472,6 +477,11 @@ function getAllExercisesIdToNameMap() {
       });
     });
   }
+  if (AppState.customAddedExercises && Array.isArray(AppState.customAddedExercises)) {
+    AppState.customAddedExercises.forEach(ex => {
+      map[ex.id] = ex.name;
+    });
+  }
   return map;
 }
 
@@ -506,12 +516,15 @@ function syncTodayCalendarRecord() {
       }
     });
 
+    const curRoutine = WEEKLY_ROUTINES[AppState.selectedDay];
+    const rTitle = curRoutine ? curRoutine.title : `${AppState.todayDayKorean}요일 운동 기록`;
+
     AppState.calendarData[todayStr] = {
       ...prevRecord,
       date: todayStr,
-      dayKey: AppState.todayDayKey,
+      dayKey: AppState.selectedDay,
       dayKorean: AppState.todayDayKorean,
-      routineTitle: `${AppState.todayDayKorean}요일 운동 기록`,
+      routineTitle: rTitle,
       completedItems: completedNames,
       mainPart: analysis.mainPart,
       statusText: analysis.badgeText,
@@ -920,14 +933,26 @@ function bindEvents() {
   }
 }
 
-// 요일 개별 선택 함수 (월/화/수/목/금/토/일)
+// 운동 순서 가이드 개별 선택 함수 (1단계~7단계)
 function selectDay(dayKey) {
   AppState.selectedDay = dayKey;
+  try {
+    localStorage.setItem("myhealth_active_routine_key", dayKey);
+  } catch (e) {}
 
-  // 요일 버튼 스타일 업데이트
+  // 버튼 스타일 업데이트
   document.querySelectorAll(".day-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-day") === dayKey);
   });
+
+  // 상단 진행 루틴 배너 갱신
+  const todayRoutineName = document.getElementById("todayRoutineName");
+  if (todayRoutineName) {
+    const routine = WEEKLY_ROUTINES[dayKey];
+    if (routine) {
+      todayRoutineName.textContent = `진행 루틴: ${routine.title}`;
+    }
+  }
 
   // 루틴 뷰로 이동
   switchView("routine");
@@ -938,7 +963,7 @@ function getDayExercises(dayKey) {
   const routine = WEEKLY_ROUTINES[dayKey];
   if (!routine) return [];
   const base = [...routine.exercises];
-  if (dayKey === AppState.todayDayKey && AppState.customAddedExercises && AppState.customAddedExercises.length > 0) {
+  if (dayKey === AppState.selectedDay && AppState.customAddedExercises && AppState.customAddedExercises.length > 0) {
     return [...base, ...AppState.customAddedExercises];
   }
   return base;
@@ -994,7 +1019,7 @@ function renderRoutineView() {
   const currentRoutineTime = document.getElementById("currentRoutineTime");
   const cardioTimerBox = document.getElementById("cardioTimerBox");
 
-  if (currentDayTag) currentDayTag.textContent = `${routine.dayName} 플랜`;
+  if (currentDayTag) currentDayTag.textContent = `${routine.routineName || routine.dayName} 플랜 (${routine.stepName || ''} · ${routine.guideDay || ''} 가이드)`;
   if (currentRoutineTitle) currentRoutineTitle.textContent = routine.title;
   if (currentRoutineSubtitle) currentRoutineSubtitle.textContent = routine.subtitle;
   if (currentRoutineTime) currentRoutineTime.textContent = routine.estimatedTime;
@@ -1639,38 +1664,13 @@ function createExerciseCardElement(ex) {
           const valSpan = triggerBtn.querySelector(".picker-val");
           if (valSpan) valSpan.textContent = newVal;
 
-          // 해당 세트 완료 표시
+          // 해당 세트 완료 표시 (선택한 세트만 변경, 다음 세트 값은 개별/이전 기록 그대로 유지)
           if (row) {
             row.classList.add("completed");
             const statusBtn = row.querySelector(".set-status-btn");
             if (statusBtn) statusBtn.classList.add("completed");
             const icon = row.querySelector(".set-status-icon");
             if (icon) icon.textContent = "✔";
-
-            // 이후 미완료 세트에 값 자동 동기화 (1세트 선택 시 2, 3세트 자동 동기화)
-            const allRows = Array.from(rowsContainer.querySelectorAll(".set-row"));
-            const currentIdx = allRows.indexOf(row);
-
-            for (let i = currentIdx + 1; i < allRows.length; i++) {
-              const nextRow = allRows[i];
-              if (!nextRow.classList.contains("completed")) {
-                if (type === "weight") {
-                  const nextW = nextRow.querySelector(".weight-trigger");
-                  if (nextW) {
-                    nextW.setAttribute("data-val", newVal);
-                    const s = nextW.querySelector(".picker-val");
-                    if (s) s.textContent = newVal;
-                  }
-                } else if (type === "reps") {
-                  const nextR = nextRow.querySelector(".reps-trigger");
-                  if (nextR) {
-                    nextR.setAttribute("data-val", newVal);
-                    const s = nextR.querySelector(".picker-val");
-                    if (s) s.textContent = newVal;
-                  }
-                }
-              }
-            }
           }
 
           ensureWorkoutTimerStarted();
@@ -2647,8 +2647,10 @@ function addMachineToTodayRoutine(machine) {
     alternative: "",
     machineId: machine.id,
     target: machine.target,
-    setsReps: isAssisted ? "3세트 × 10~12회" : "4세트 × 10~12회",
-    restSec: 60,
+    setsReps: machine.setsReps || (isAssisted ? "3세트 × 10~12회" : "4세트 × 10~12회"),
+    restSec: typeof machine.restSec === "number" ? machine.restSec : 60,
+    targetRpe: machine.targetRpe || "8.5",
+    categoryRole: machine.categoryRole || "도감 추가 운동",
     isAssistedPullup: isAssisted,
     isBodyweight: false,
     tip: machine.setupTip || "올바른 자세와 통제된 속도로 수축 및 이완을 진행합니다.",

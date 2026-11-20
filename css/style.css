@@ -180,7 +180,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 6px 2px;
+  padding: 5px 1px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
@@ -188,18 +188,37 @@ body {
   cursor: pointer;
   position: relative;
   transition: all 0.2s;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.day-btn .day-step {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  line-height: 1;
+  margin-bottom: 2px;
+  white-space: nowrap;
 }
 
 .day-btn .day-lbl {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.2;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .day-btn .day-part {
-  font-size: 10px;
+  font-size: 9px;
   color: var(--text-dim);
   font-weight: 600;
+  margin-top: 1px;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
 }
 
 .day-btn .today-dot {
@@ -226,6 +245,10 @@ body {
   border-color: var(--accent-green);
   color: var(--accent-green-light);
   box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.day-btn.active .day-step {
+  color: var(--accent-green-light);
 }
 
 .day-btn.active .day-part {

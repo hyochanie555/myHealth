@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261118_02" />
+  <link rel="stylesheet" href="css/style.css?v=20261120_01" />
 </head>
 <body>
   <div id="app" class="app-container">
@@ -58,42 +58,49 @@
         </div>
       </div>
 
-      <!-- 월.화.수.목.금.토.일 개별 요일 선택 바 -->
-      <div class="days-nav-bar" aria-label="요일별 플랜 선택">
+      <!-- 운동 순서 가이드 선택 바 (순서대로 진행 / 요일 제한 없음) -->
+      <div class="days-nav-bar" aria-label="운동 순서 가이드 선택">
         <div class="days-list" id="daysListContainer">
           <button class="day-btn" data-day="mon">
-            <span class="day-lbl">월</span>
-            <span class="day-part">상체</span>
+            <span class="day-step">1단계</span>
+            <span class="day-lbl">상체A</span>
+            <span class="day-part">월 가이드</span>
             <span class="today-dot hidden" id="dot_mon">오늘</span>
           </button>
           <button class="day-btn" data-day="tue">
-            <span class="day-lbl">화</span>
-            <span class="day-part">하체</span>
+            <span class="day-step">2단계</span>
+            <span class="day-lbl">하체A</span>
+            <span class="day-part">화 가이드</span>
             <span class="today-dot hidden" id="dot_tue">오늘</span>
           </button>
           <button class="day-btn" data-day="wed">
-            <span class="day-lbl">수</span>
-            <span class="day-part">유산소</span>
+            <span class="day-step">3단계</span>
+            <span class="day-lbl">유산소</span>
+            <span class="day-part">수 가이드</span>
             <span class="today-dot hidden" id="dot_wed">오늘</span>
           </button>
           <button class="day-btn" data-day="thu">
-            <span class="day-lbl">목</span>
-            <span class="day-part">상체</span>
+            <span class="day-step">4단계</span>
+            <span class="day-lbl">상체B</span>
+            <span class="day-part">목 가이드</span>
             <span class="today-dot hidden" id="dot_thu">오늘</span>
           </button>
           <button class="day-btn" data-day="fri">
-            <span class="day-lbl">금</span>
-            <span class="day-part">하체</span>
+            <span class="day-step">5단계</span>
+            <span class="day-lbl">하체B</span>
+            <span class="day-part">금 가이드</span>
             <span class="today-dot hidden" id="dot_fri">오늘</span>
           </button>
           <button class="day-btn" data-day="sat">
-            <span class="day-lbl">토</span>
-            <span class="day-part">유산소</span>
+            <span class="day-step">6단계</span>
+            <span class="day-lbl">유산소</span>
+            <span class="day-part">토 가이드</span>
             <span class="today-dot hidden" id="dot_sat">오늘</span>
           </button>
           <button class="day-btn" data-day="sun">
-            <span class="day-lbl">일</span>
-            <span class="day-part">스트레칭</span>
+            <span class="day-step">7단계</span>
+            <span class="day-lbl">스트레칭</span>
+            <span class="day-part">일 가이드</span>
             <span class="today-dot hidden" id="dot_sun">오늘</span>
           </button>
         </div>
@@ -637,8 +644,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/machines.js?v=20261118_02"></script>
-  <script src="js/routines.js?v=20261118_02"></script>
-  <script src="js/app.js?v=20261118_02"></script>
+  <script src="js/machines.js?v=20261120_01"></script>
+  <script src="js/routines.js?v=20261120_01"></script>
+  <script src="js/app.js?v=20261120_01"></script>
 </body>
 </html>

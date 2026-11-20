@@ -564,89 +564,117 @@ const EXERCISES_SUN_RECOVERY = [
   }
 ];
 
-// 월.화.수.목.금.토.일 각 요일별 개별 루틴 맵
+// 월.화.수.목.금.토.일 각 요일별 개별 루틴 맵 (순서 기반 7단계 사이클)
 const WEEKLY_ROUTINES = {
-  // 월요일 : 상체 A
+  // 1단계 : 상체 A (월 가이드)
   mon: {
     id: "mon",
     dayName: "월요일",
     dayShort: "월",
     dayNumber: 1,
+    step: 1,
+    stepName: "1단계",
+    routineName: "상체 A",
+    guideDay: "월",
     type: "upper",
-    title: "월요일 : 상체 A (체스트 & 풀업 중심)",
-    subtitle: "복합 다관절 메인 중심 · 6종목 19세트 (약 50분)",
+    title: "1단계 · 상체 A (체스트 & 풀업 중심)",
+    subtitle: "복합 다관절 메인 중심 · 6종목 19세트 (약 50분) · [월 가이드]",
     estimatedTime: "약 50분",
     exercises: EXERCISES_MON_UPPER
   },
-  // 화요일 : 하체 A (전면 & 균형)
+  // 2단계 : 하체 A (전면 & 균형) (화 가이드)
   tue: {
     id: "tue",
     dayName: "화요일",
     dayShort: "화",
     dayNumber: 2,
+    step: 2,
+    stepName: "2단계",
+    routineName: "하체 A",
+    guideDay: "화",
     type: "lower",
-    title: "화요일 : 하체 A (전면 & 균형)",
-    subtitle: "대퇴사두 & 스쿼트/시티드 레그프레스 · 6종목 22~24세트 (약 55분)",
+    title: "2단계 · 하체 A (전면 & 균형)",
+    subtitle: "대퇴사두 & 스쿼트/시티드 레그프레스 · 6종목 22~24세트 (약 55분) · [화 가이드]",
     estimatedTime: "약 55분",
     exercises: EXERCISES_TUE_LOWER
   },
-  // 수요일 : 유산소 (인클라인 러닝)
+  // 3단계 : 유산소 (인클라인 러닝) (수 가이드)
   wed: {
     id: "wed",
     dayName: "수요일",
     dayShort: "수",
     dayNumber: 3,
+    step: 3,
+    stepName: "3단계",
+    routineName: "유산소",
+    guideDay: "수",
     type: "cardio",
-    title: "수요일 : 유산소 & 심폐 회복 데이",
-    subtitle: "인클라인 파워워킹 또는 가벼운 러닝 인터벌",
+    title: "3단계 · 유산소 & 심폐 회복",
+    subtitle: "인클라인 파워워킹 또는 가벼운 러닝 인터벌 · [수 가이드]",
     estimatedTime: "35~40분",
     exercises: EXERCISES_WED_CARDIO
   },
-  // 목요일 : 상체 B
+  // 4단계 : 상체 B (목 가이드)
   thu: {
     id: "thu",
     dayName: "목요일",
     dayShort: "목",
     dayNumber: 4,
+    step: 4,
+    stepName: "4단계",
+    routineName: "상체 B",
+    guideDay: "목",
     type: "upper",
-    title: "목요일 : 상체 B (랫풀다운 & 숄더 중심)",
-    subtitle: "등 프레임 & 어깨 입체감 · 6종목 19세트 (약 50분)",
+    title: "4단계 · 상체 B (랫풀다운 & 숄더 중심)",
+    subtitle: "등 프레임 & 어깨 입체감 · 6종목 19세트 (약 50분) · [목 가이드]",
     estimatedTime: "약 50분",
     exercises: EXERCISES_THU_UPPER
   },
-  // 금요일 : 하체 B (후면 & 둔근)
+  // 5단계 : 하체 B (후면 & 둔근) (금 가이드)
   fri: {
     id: "fri",
     dayName: "금요일",
     dayShort: "금",
     dayNumber: 5,
+    step: 5,
+    stepName: "5단계",
+    routineName: "하체 B",
+    guideDay: "금",
     type: "lower",
-    title: "금요일 : 하체 B (후면 & 둔근)",
-    subtitle: "데드리프트 & 레그프레스/백익스텐션 · 6종목 22~24세트 (약 55분)",
+    title: "5단계 · 하체 B (후면 & 둔근)",
+    subtitle: "데드리프트 & 레그프레스/백익스텐션 · 6종목 22~24세트 (약 55분) · [금 가이드]",
     estimatedTime: "약 55분",
     exercises: EXERCISES_FRI_LOWER
   },
-  // 토요일 : 유산소 (트레드밀 인터벌)
+  // 6단계 : 유산소 (트레드밀 인터벌) (토 가이드)
   sat: {
     id: "sat",
     dayName: "토요일",
     dayShort: "토",
     dayNumber: 6,
+    step: 6,
+    stepName: "6단계",
+    routineName: "유산소",
+    guideDay: "토",
     type: "cardio",
-    title: "토요일 : 유산소 버닝 데이",
-    subtitle: "트레드밀 인터벌 러닝 또는 실내 사이클",
+    title: "6단계 · 유산소 버닝 (인터벌 러닝)",
+    subtitle: "트레드밀 인터벌 러닝 또는 실내 사이클 · [토 가이드]",
     estimatedTime: "35~45분",
     exercises: EXERCISES_SAT_CARDIO
   },
-  // 일요일 : 스트레칭 회복
+  // 7단계 : 스트레칭 회복 (일 가이드)
   sun: {
     id: "sun",
     dayName: "일요일",
     dayShort: "일",
     dayNumber: 0,
+    step: 7,
+    stepName: "7단계",
+    routineName: "스트레칭",
+    guideDay: "일",
     type: "recovery",
-    title: "일요일 : 폼롤러 회복 & 가동성 스트레칭 데이",
-    subtitle: "전신 근육 이완 · 흉추 및 골반 가동성 회복 (약 25~30분)",
+    title: "7단계 · 폼롤러 회복 & 가동성 스트레칭",
+    subtitle: "전신 근육 이완 · 흉추 및 골반 가동성 회복 (약 25~30분) · [일 가이드]",
     estimatedTime: "약 25분",
     exercises: EXERCISES_SUN_RECOVERY
   }
@@ -721,6 +749,8 @@ const EXERCISE_BODY_PARTS = {
   "뉴텍 사이드 레터럴 레이즈 (핀머신)": "상체",
   "뉴텍 시티드 딥 (핀머신)": "상체",
   "뉴텍 암컬 (핀머신)": "상체",
+  "케이블 스트레이트 바 컬": "상체",
+  "케이블 스트레이트 바 컬 (Cable Straight Bar Curl)": "상체",
   "어깨 회전근개 & 동적 상체 스트레칭": "상체",
 
   // 복근 & 코어
