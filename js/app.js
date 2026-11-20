@@ -182,11 +182,12 @@ function initDateAndDefaults() {
   }
   if (todayRoutineName) {
     const curRoutine = WEEKLY_ROUTINES[AppState.selectedDay] || WEEKLY_ROUTINES[AppState.todayDayKey];
-    todayRoutineName.textContent = `진행 루틴: ${curRoutine ? curRoutine.title : '운동 선택'}`;
+    todayRoutineName.textContent = `오늘 선택한 운동: ${curRoutine ? curRoutine.title : '운동 선택'}`;
   }
 
-  // 오늘 요일 가이드 뱃지(dot) 활성화
-  const dotId = `dot_${AppState.todayDayKey}`;
+  // 사용자가 선택한 오늘의 루틴 단계에 [오늘] 뱃지 활성화
+  document.querySelectorAll(".today-dot").forEach(dot => dot.classList.add("hidden"));
+  const dotId = `dot_${AppState.selectedDay}`;
   const dotEl = document.getElementById(dotId);
   if (dotEl) dotEl.classList.remove("hidden");
 }
@@ -940,21 +941,26 @@ function selectDay(dayKey) {
     localStorage.setItem("myhealth_active_routine_key", dayKey);
   } catch (e) {}
 
-  // 버튼 스타일 업데이트
+  // 1. 버튼 active 스타일 업데이트
   document.querySelectorAll(".day-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-day") === dayKey);
   });
 
-  // 상단 진행 루틴 배너 갱신
+  // 2. [오늘] 뱃지를 현재 선택한 단계 버튼으로 즉시 이동!
+  document.querySelectorAll(".today-dot").forEach(dot => dot.classList.add("hidden"));
+  const activeDot = document.getElementById(`dot_${dayKey}`);
+  if (activeDot) activeDot.classList.remove("hidden");
+
+  // 3. 상단 배너 갱신
   const todayRoutineName = document.getElementById("todayRoutineName");
   if (todayRoutineName) {
     const routine = WEEKLY_ROUTINES[dayKey];
     if (routine) {
-      todayRoutineName.textContent = `진행 루틴: ${routine.title}`;
+      todayRoutineName.textContent = `오늘 선택한 운동: ${routine.title}`;
     }
   }
 
-  // 루틴 뷰로 이동
+  // 4. 루틴 뷰로 이동
   switchView("routine");
 }
 
@@ -963,10 +969,11 @@ function getDayExercises(dayKey) {
   const routine = WEEKLY_ROUTINES[dayKey];
   if (!routine) return [];
   const base = [...routine.exercises];
-  if (dayKey === AppState.selectedDay && AppState.customAddedExercises && AppState.customAddedExercises.length > 0) {
-    return [...base, ...AppState.customAddedExercises];
-  }
-  return base;
+  // 해당 루틴 단계(dayKey)에 추가된 커스텀 운동만 정확히 반환
+  const custom = (AppState.customAddedExercises || []).filter(ex => 
+    ex.routineKey ? ex.routineKey === dayKey : dayKey === AppState.selectedDay
+  );
+  return [...base, ...custom];
 }
 
 // 서브 뷰 전환 ("routine" | "calendar" | "library" | "chart")
@@ -1019,7 +1026,7 @@ function renderRoutineView() {
   const currentRoutineTime = document.getElementById("currentRoutineTime");
   const cardioTimerBox = document.getElementById("cardioTimerBox");
 
-  if (currentDayTag) currentDayTag.textContent = `${routine.routineName || routine.dayName} 플랜 (${routine.stepName || ''} · ${routine.guideDay || ''} 가이드)`;
+  if (currentDayTag) currentDayTag.textContent = `오늘의 운동 · ${routine.stepName || ''} ${routine.routineName || routine.dayName} (${routine.guideDay || ''} 가이드)`;
   if (currentRoutineTitle) currentRoutineTitle.textContent = routine.title;
   if (currentRoutineSubtitle) currentRoutineSubtitle.textContent = routine.subtitle;
   if (currentRoutineTime) currentRoutineTime.textContent = routine.estimatedTime;
@@ -1553,6 +1560,7 @@ function createExerciseCardElement(ex) {
     ${setLoggerHtml}
 
     <div class="card-actions">
+      ${ex.id && ex.id.startsWith("custom_") ? `<button class="btn-card-action btn-del-custom" data-action="delete" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35);">삭제 ✕</button>` : ''}
       <button class="btn-card-action btn-guide" data-action="guide">📖 설명</button>
       ${ex.restSec > 0 ? `<button class="btn-card-action btn-rest" data-action="rest" data-sec="${ex.restSec}">⏱️ ${ex.restSec}초</button>` : ''}
       <button class="btn-card-action btn-complete" data-action="complete">완료 ✔</button>
@@ -1565,9 +1573,20 @@ function createExerciseCardElement(ex) {
   const btnGuide = card.querySelector('[data-action="guide"]');
   const btnRest = card.querySelector('[data-action="rest"]');
   const btnComplete = card.querySelector('[data-action="complete"]');
+  const btnDelCustom = card.querySelector('[data-action="delete"]');
   const btnSaveSets = card.querySelector(`#btnSaveSets_${ex.id}`);
   const btnAddSet = card.querySelector(`#btnAddSet_${ex.id}`);
   const rowsContainer = card.querySelector(`#rows_${ex.id}`);
+
+  if (btnDelCustom) {
+    btnDelCustom.addEventListener("click", () => {
+      if (confirm(`'${ex.name}' 운동을 오늘의 루틴에서 삭제하시겠습니까?`)) {
+        AppState.customAddedExercises = AppState.customAddedExercises.filter(item => item.id !== ex.id);
+        saveCustomAddedExercises();
+        renderRoutineView();
+      }
+    });
+  }
 
   const openGuide = () => {
     if (machine) {
@@ -2588,7 +2607,7 @@ function renderLibraryView() {
   }
 
   grid.innerHTML = filtered.map(m => {
-    const isAlreadyAdded = AppState.customAddedExercises.some(ex => ex.machineId === m.id) ||
+    const isAlreadyAdded = AppState.customAddedExercises.some(ex => ex.machineId === m.id && (ex.routineKey === AppState.selectedDay || !ex.routineKey)) ||
       (WEEKLY_ROUTINES[AppState.selectedDay] && WEEKLY_ROUTINES[AppState.selectedDay].exercises.some(ex => ex.machineId === m.id));
 
     return `
@@ -2640,8 +2659,12 @@ function renderLibraryView() {
 
 function addMachineToTodayRoutine(machine) {
   const isAssisted = machine.id === "m11" || machine.name.includes("풀업 어시스트");
+  const curRoutine = WEEKLY_ROUTINES[AppState.selectedDay];
+  const stepLabel = curRoutine ? `${curRoutine.stepName} (${curRoutine.routineName})` : "오늘의 운동";
+
   const newEx = {
     id: `custom_${Date.now()}_${machine.id}`,
+    routineKey: AppState.selectedDay, // 현재 선택된 오늘의 루틴 단계에 정확히 바인딩!
     order: "+",
     name: machine.name,
     alternative: "",
@@ -2660,7 +2683,7 @@ function addMachineToTodayRoutine(machine) {
   AppState.customAddedExercises.push(newEx);
   saveCustomAddedExercises();
 
-  alert(`'${machine.name}'이(가) 오늘의 운동 루틴에 추가되었습니다!\n남은 운동 목록에서 세트 기록과 완료가 가능합니다.`);
+  alert(`'${machine.name}'이(가) [${stepLabel}] 루틴에 추가되었습니다!\n남은 운동 목록에서 세트 기록과 완료가 가능합니다.`);
   switchView("routine");
 }
 
