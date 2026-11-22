@@ -19,7 +19,8 @@ const FITNESS_IMAGES = {
   hangingLegRaise: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=600&q=80",
   smithSquat: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80",
   deadlift: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80",
-  neckShoulderStretch: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80"
+  neckShoulderStretch: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80",
+  crunchSuperset: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80"
 };
 
 // 유튜브 한국어 인기 영상 검색 URL 헬퍼
@@ -133,6 +134,24 @@ const EXERCISES_MON_UPPER = [
     categoryRole: "단일관절 고립",
     tip: "팔꿈치를 패드에 밀착하고 반동 없이 이두근의 힘으로만 접어 올려 쥐어짭니다.",
     youtubeQuery: "암컬 머신 이두운동 자세"
+  },
+  {
+    id: "mon_cable_curl",
+    order: "7",
+    name: "케이블 스트레이트 바 컬",
+    alternative: "이지바 바벨컬 / 덤벨 컬",
+    machineId: "m34",
+    customImage: "images/cable-straight-bar-curl.png",
+    target: "상완이두근 (알통 전체, 특히 이두 안쪽·전반적 볼륨)",
+    setsReps: "3~4세트 × 12~15회",
+    restSec: 60,
+    targetRpe: "8.5",
+    categoryRole: "단일관절 고립 / 팔 (이두)",
+    customFormTip: "팔꿈치를 옆구리 앞쪽에 고정하고 이두 힘으로 바를 쇄골 쪽으로 감아올린 뒤 1초 쥐어짜고 천천히 버티며 90~95%만 펴서 내립니다. (새끼손가락에 힘을 주면 안쪽까지 깊은 자극)",
+    customSetupTip: "도르래를 가장 아래 칸으로 내리고 스트레이트 바를 연결합니다. 언더그립으로 바를 잡고 반 발자국 물러나 원판이 살짝 뜬 텐션을 유지합니다.",
+    customCaution: "무게가 무겁다고 상체를 뒤로 젖히거나(반동), 팔꿈치가 뒤로 빠지면서 어깨 힘으로 당기지 않도록 팔꿈치 위치를 몸통 옆에 고정하세요.",
+    tip: "팔꿈치를 옆구리 앞쪽에 고정하고 이두 힘으로 바를 쇄골 쪽으로 감아올린 뒤 1초 쥐어짜고 천천히 버티며 90~95%만 펴서 내립니다.",
+    youtubeQuery: "케이블 스트레이트 바 컬 사용법 자세"
   }
 ];
 
@@ -242,6 +261,25 @@ const EXERCISES_TUE_LOWER = [
     customFormTip: "어브덕션과 묶어서 마무리 (세트수만 3~4세트로 통일, 다리 안쪽으로 지그시 모으기)",
     tip: "어브덕션과 묶어서 마무리 (세트수만 3~4세트로 통일, 다리 안쪽으로 지그시 모으기)",
     youtubeQuery: "힙어덕션 머신 내전근 운동 자세"
+  },
+  {
+    id: "tue_core_crunch",
+    order: "7",
+    name: "크런치 슈퍼세트 (상·하·외복사근)",
+    alternative: "행잉 레그레이즈 / 플랭크",
+    machineId: null,
+    customImage: FITNESS_IMAGES.crunchSuperset,
+    target: "복근 전체 (상복부 크런치 + 하복부 레그레이즈 + 외복사근 트위스트)",
+    setsReps: "3세트 × 각 10회 (상하외복사근 연속)",
+    restSec: 60,
+    targetRpe: "8.5",
+    isBodyweight: true,
+    categoryRole: "복근 & 코어 (슈퍼세트)",
+    customFormTip: "① 상복부(크런치 10회) ➔ ② 하복부(레그레이즈/리버스크런치 10회) ➔ ③ 외복사근(트위스트 크런치 좌우 각 10회)을 쉬지 않고 연속 수행합니다. 맨 위에서 1초간 복근을 강하게 쥐어짜세요.",
+    customSetupTip: "매트에 편안히 누워 허리가 뜨지 않도록 골반을 살짝 말아 복압을 단단히 유지합니다.",
+    customCaution: "손으로 목을 과하게 당기지 말고 복부의 힘으로 상체와 다리를 끌어올리세요.",
+    tip: "① 상복부(크런치 10회) ➔ ② 하복부(레그레이즈 10회) ➔ ③ 외복사근(트위스트 각 10회)을 쉬지 않고 연속 수행 후 60초 휴식 (총 3세트)",
+    youtubeQuery: "크런치 레그레이즈 트위스트 복근 슈퍼세트 루틴"
   }
 ];
 
@@ -367,6 +405,24 @@ const EXERCISES_THU_UPPER = [
     categoryRole: "단일관절 고립",
     tip: "어깨가 솟지 않도록 누른 상태에서 손잡이를 아래로 강하게 밀어내며 팔 뒤쪽을 짭니다.",
     youtubeQuery: "시티드 딥스 머신 삼두운동"
+  },
+  {
+    id: "thu_cable_curl",
+    order: "7",
+    name: "케이블 스트레이트 바 컬",
+    alternative: "이지바 바벨컬 / 덤벨 컬",
+    machineId: "m34",
+    customImage: "images/cable-straight-bar-curl.png",
+    target: "상완이두근 (알통 전체, 특히 이두 안쪽·전반적 볼륨)",
+    setsReps: "3~4세트 × 12~15회",
+    restSec: 60,
+    targetRpe: "8.5",
+    categoryRole: "단일관절 고립 / 팔 (이두)",
+    customFormTip: "팔꿈치를 옆구리 앞쪽에 고정하고 이두 힘으로 바를 쇄골 쪽으로 감아올린 뒤 1초 쥐어짜고 천천히 버티며 90~95%만 펴서 내립니다. (새끼손가락에 힘을 주면 안쪽까지 깊은 자극)",
+    customSetupTip: "도르래를 가장 아래 칸으로 내리고 스트레이트 바를 연결합니다. 언더그립으로 바를 잡고 반 발자국 물러나 원판이 살짝 뜬 텐션을 유지합니다.",
+    customCaution: "무게가 무겁다고 상체를 뒤로 젖히거나(반동), 팔꿈치가 뒤로 빠지면서 어깨 힘으로 당기지 않도록 팔꿈치 위치를 몸통 옆에 고정하세요.",
+    tip: "팔꿈치를 옆구리 앞쪽에 고정하고 이두 힘으로 바를 쇄골 쪽으로 감아올린 뒤 1초 쥐어짜고 천천히 버티며 90~95%만 펴서 내립니다.",
+    youtubeQuery: "케이블 스트레이트 바 컬 사용법 자세"
   }
 ];
 
@@ -478,6 +534,25 @@ const EXERCISES_FRI_LOWER = [
     customFormTip: "발끝을 살짝 바깥으로 벌리고, 상체를 살짝 말아서 엉덩이 힘으로만 올라오기 (허리 부담 방지)",
     tip: "발끝을 살짝 바깥으로 벌리고, 상체를 살짝 말아서 엉덩이 힘으로만 올라오기 (허리 부담 방지)",
     youtubeQuery: "백익스텐션 엉덩이 둔근 자극 자세"
+  },
+  {
+    id: "fri_core_crunch",
+    order: "7",
+    name: "크런치 슈퍼세트 (상·하·외복사근)",
+    alternative: "행잉 레그레이즈 / 플랭크",
+    machineId: null,
+    customImage: FITNESS_IMAGES.crunchSuperset,
+    target: "복근 전체 (상복부 크런치 + 하복부 레그레이즈 + 외복사근 트위스트)",
+    setsReps: "3세트 × 각 10회 (상하외복사근 연속)",
+    restSec: 60,
+    targetRpe: "8.5",
+    isBodyweight: true,
+    categoryRole: "복근 & 코어 (슈퍼세트)",
+    customFormTip: "① 상복부(크런치 10회) ➔ ② 하복부(레그레이즈/리버스크런치 10회) ➔ ③ 외복사근(트위스트 크런치 좌우 각 10회)을 쉬지 않고 연속 수행합니다. 맨 위에서 1초간 복근을 강하게 쥐어짜세요.",
+    customSetupTip: "매트에 편안히 누워 허리가 뜨지 않도록 골반을 살짝 말아 복압을 단단히 유지합니다.",
+    customCaution: "손으로 목을 과하게 당기지 말고 복부의 힘으로 상체와 다리를 끌어올리세요.",
+    tip: "① 상복부(크런치 10회) ➔ ② 하복부(레그레이즈 10회) ➔ ③ 외복사근(트위스트 각 10회)을 쉬지 않고 연속 수행 후 60초 휴식 (총 3세트)",
+    youtubeQuery: "크런치 레그레이즈 트위스트 복근 슈퍼세트 루틴"
   }
 ];
 
@@ -577,9 +652,9 @@ const WEEKLY_ROUTINES = {
     routineName: "상체 A",
     guideDay: "월",
     type: "upper",
-    title: "1단계 · 상체 A (체스트 & 풀업 중심)",
-    subtitle: "복합 다관절 메인 중심 · 6종목 19세트 (약 50분) · [월 가이드]",
-    estimatedTime: "약 50분",
+    title: "1단계 · 상체 A (체스트 & 풀업 & 이두 컬)",
+    subtitle: "복합 다관절 메인 중심 & 케이블 이두 컬 · 7종목 22~23세트 (약 55분) · [월 가이드]",
+    estimatedTime: "약 55분",
     exercises: EXERCISES_MON_UPPER
   },
   // 2단계 : 하체 A (전면 & 균형) (화 가이드)
@@ -593,9 +668,9 @@ const WEEKLY_ROUTINES = {
     routineName: "하체 A",
     guideDay: "화",
     type: "lower",
-    title: "2단계 · 하체 A (전면 & 균형)",
-    subtitle: "대퇴사두 & 스쿼트/시티드 레그프레스 · 6종목 22~24세트 (약 55분) · [화 가이드]",
-    estimatedTime: "약 55분",
+    title: "2단계 · 하체 A (전면 & 균형 & 복근)",
+    subtitle: "대퇴사두 & 스쿼트/레그프레스 & 크런치 슈퍼세트 · 7종목 25~27세트 (약 60분) · [화 가이드]",
+    estimatedTime: "약 60분",
     exercises: EXERCISES_TUE_LOWER
   },
   // 3단계 : 유산소 (인클라인 러닝) (수 가이드)
@@ -625,9 +700,9 @@ const WEEKLY_ROUTINES = {
     routineName: "상체 B",
     guideDay: "목",
     type: "upper",
-    title: "4단계 · 상체 B (랫풀다운 & 숄더 중심)",
-    subtitle: "등 프레임 & 어깨 입체감 · 6종목 19세트 (약 50분) · [목 가이드]",
-    estimatedTime: "약 50분",
+    title: "4단계 · 상체 B (랫풀다운 & 숄더 & 이두 컬)",
+    subtitle: "등 프레임 & 어깨 입체감 & 케이블 이두 컬 · 7종목 22~23세트 (약 55분) · [목 가이드]",
+    estimatedTime: "약 55분",
     exercises: EXERCISES_THU_UPPER
   },
   // 5단계 : 하체 B (후면 & 둔근) (금 가이드)
@@ -641,9 +716,9 @@ const WEEKLY_ROUTINES = {
     routineName: "하체 B",
     guideDay: "금",
     type: "lower",
-    title: "5단계 · 하체 B (후면 & 둔근)",
-    subtitle: "데드리프트 & 레그프레스/백익스텐션 · 6종목 22~24세트 (약 55분) · [금 가이드]",
-    estimatedTime: "약 55분",
+    title: "5단계 · 하체 B (후면 & 둔근 & 복근)",
+    subtitle: "데드리프트 & 레그프레스/백익스텐션 & 크런치 슈퍼세트 · 7종목 25~27세트 (약 60분) · [금 가이드]",
+    estimatedTime: "약 60분",
     exercises: EXERCISES_FRI_LOWER
   },
   // 6단계 : 유산소 (트레드밀 인터벌) (토 가이드)
@@ -754,6 +829,8 @@ const EXERCISE_BODY_PARTS = {
   "어깨 회전근개 & 동적 상체 스트레칭": "상체",
 
   // 복근 & 코어
+  "크런치 슈퍼세트 (상·하·외복사근)": "복근",
+  "크런치 슈퍼세트": "복근",
   "행잉 레그 레이즈 (서서 다리 올리기)": "복근",
   "복근운동 - 누워서 다리들기 (레그레이즈)": "복근",
   "옆구리운동 - 바벨 옆으로 들기 (사이드 벤드)": "복근",
