@@ -20,7 +20,8 @@ const FITNESS_IMAGES = {
   smithSquat: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80",
   deadlift: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80",
   neckShoulderStretch: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80",
-  crunchSuperset: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80"
+  crunchSuperset: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80",
+  cablePushdown: "images/cable-pushdown.jpg"
 };
 
 // 유튜브 한국어 인기 영상 검색 URL 헬퍼
@@ -124,16 +125,20 @@ const EXERCISES_MON_UPPER = [
   {
     id: "mon_u6",
     order: "6",
-    name: "뉴텍 암컬 (핀머신)",
-    alternative: "이지바 바벨컬",
-    machineId: "m33",
-    target: "팔 앞쪽 (상완이두근)",
-    setsReps: "3세트 × 12회",
-    restSec: 45,
+    name: "케이블 푸쉬다운",
+    alternative: "뉴텍 시티드 딥 (핀머신) / 라잉 트라이셉스 익스텐션",
+    machineId: "m36",
+    customImage: "images/cable-pushdown.jpg",
+    target: "상완삼두근 (팔 뒤쪽 라인 및 전체적인 팔 두께)",
+    setsReps: "3~4세트 × 12~15회",
+    restSec: 60,
     targetRpe: "8.5",
-    categoryRole: "단일관절 고립",
-    tip: "팔꿈치를 패드에 밀착하고 반동 없이 이두근의 힘으로만 접어 올려 쥐어짭니다.",
-    youtubeQuery: "암컬 머신 이두운동 자세"
+    categoryRole: "단일관절 고립 / 팔 (삼두)",
+    customSetupTip: "도르래(풀리)를 가장 위쪽(맨 윗칸)으로 올리고 바(스트레이트바/V바) 또는 로프를 연결합니다. 머신에서 반 발자국 뒤로 서서 상체를 앞으로 10~15도 살짝 숙여 케이블이 수직으로 깔끔하게 내려오게 세팅합니다.",
+    customFormTip: "팔꿈치를 옆구리에 딱 붙인 상태로 전완근만 움직여 바를 허벅지 앞쪽까지 쭉 눌러 내리며 팔을 완전히 폅니다. 이완 시 삼두 힘을 풀지 않고 천천히 버티며 팔꿈치가 90도(직각)까지만 올립니다.",
+    customCaution: "바를 쥘 때 손바닥 아래쪽(손목 바로 밑 두툼한 부위)으로 꾹 눌러 내리면 전완근 개입이 줄고 삼두 자극이 꽂힙니다. 어깨가 말리거나 팔꿈치가 흔들리지 않게 옆구리에 고정하세요!",
+    tip: "팔꿈치를 옆구리에 고정하고 손바닥 밑으로 허벅지 앞까지 쭉 눌러 펴며 팔 뒤쪽(삼두)을 쥐어짜고, 저항을 버티며 90도까지만 올립니다.",
+    youtubeQuery: "케이블 푸쉬다운 삼두운동 자세 팁"
   },
   {
     id: "mon_cable_curl",
@@ -396,7 +401,7 @@ const EXERCISES_THU_UPPER = [
     id: "thu_u6",
     order: "6",
     name: "뉴텍 시티드 딥 (핀머신)",
-    alternative: "케이블 푸시다운",
+    alternative: "케이블 푸쉬다운",
     machineId: "m07",
     target: "팔 삼두 (팔 뒤쪽) & 아랫가슴",
     setsReps: "3세트 × 12회",
@@ -652,8 +657,8 @@ const WEEKLY_ROUTINES = {
     routineName: "상체 A",
     guideDay: "월",
     type: "upper",
-    title: "1단계 · 상체 A (체스트 & 풀업 & 이두 컬)",
-    subtitle: "복합 다관절 메인 중심 & 케이블 이두 컬 · 7종목 22~23세트 (약 55분) · [월 가이드]",
+    title: "1단계 · 상체 A (체스트 & 풀업 & 팔 삼두·이두)",
+    subtitle: "복합 다관절 메인 & 케이블 삼두·이두 집중 · 7종목 22~23세트 (약 55분) · [월 가이드]",
     estimatedTime: "약 55분",
     exercises: EXERCISES_MON_UPPER
   },
@@ -824,6 +829,8 @@ const EXERCISE_BODY_PARTS = {
   "뉴텍 사이드 레터럴 레이즈 (핀머신)": "상체",
   "뉴텍 시티드 딥 (핀머신)": "상체",
   "뉴텍 암컬 (핀머신)": "상체",
+  "케이블 푸쉬다운": "상체",
+  "케이블 푸쉬다운 (Cable Pushdown)": "상체",
   "케이블 스트레이트 바 컬": "상체",
   "케이블 스트레이트 바 컬 (Cable Straight Bar Curl)": "상체",
   "어깨 회전근개 & 동적 상체 스트레칭": "상체",
@@ -954,6 +961,8 @@ const ALL_EDITABLE_EXERCISES = [
       "뉴텍 숄더프레스 (핀머신)",
       "뉴텍 사이드 레터럴 레이즈 (핀머신)",
       "뉴텍 시티드 딥 (핀머신)",
+      "케이블 푸쉬다운",
+      "케이블 스트레이트 바 컬",
       "뉴텍 암컬 (핀머신)",
       "어깨 회전근개 & 동적 상체 스트레칭"
     ]
