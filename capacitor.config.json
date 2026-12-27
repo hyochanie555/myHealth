@@ -1,0 +1,15 @@
+{
+  "appId": "com.hyochanie555.myhealth",
+  "appName": "나의 헬스플랜",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#090d16",
+  "android": {
+    "backgroundColor": "#090d16",
+    "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#090d16",
+    "contentInset": "automatic"
+  }
+}

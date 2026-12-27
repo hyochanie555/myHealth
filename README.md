@@ -30,3 +30,39 @@
    * 트레드밀, 천국의 계단, 덤벨 운동, 스트레칭 등 모든 운동에 선명한 고화질 사진 및 세팅 팁 수록
 6. **세트 휴식 타이머 & 유산소 50분 타이머**:
    * 45초/60초/90초 세트 휴식 타이머(소리 및 진동) 및 유산소 50분 전용 타이머 탑재
+7. **웹 ↔ 앱 전체 데이터 백업/복원 (v3)**:
+   * 달력 기록, 기구별 세트 기록, 기구별 메모, 일별 완료 현황, 체중, 진행 중인 루틴 단계, 날짜별 커스텀 추가 운동, 타이머 상태까지 모두 JSON 또는 클립보드로 안전하게 이전 가능 (기존 v1/v2 백업 파일과 호환)
+
+---
+
+## 📱 모바일 앱 (Capacitor Android / iOS)
+
+기존 웹사이트(GitHub Pages)의 구조(`index.html`, `css/`, `js/`, `images/`)를 그대로 유지한 채, **Capacitor**로 Android 및 iOS 네이티브 앱 프로젝트를 구성했습니다.
+
+### 1. 기존 헬스 기록을 앱으로 옮기는 방법
+1. 기존에 사용하던 브라우저(삼성 인터넷, 크롬 등)에서 [나의 헬스플랜](https://hyochanie555.github.io/myHealth/)을 엽니다.
+2. 상단 **[데이터 이동]** 버튼을 눌러 **[현재 운동 데이터 클립보드에 복사]** 또는 **[백업 파일(.json) 다운로드]**를 실행합니다.
+3. 설치한 **나의 헬스플랜 앱**을 실행하고 상단 **[데이터 이동]** → **[붙여넣은 데이터 적용하기]** 또는 **[백업 파일(.json) 직접 불러오기]**를 실행하면 기존 기록이 모두 복원됩니다.
+
+### 2. 주요 명령어
+```bash
+# 의존성 설치
+npm install
+
+# 웹 리소스(index.html, css, js, images)를 www/로 복사 후 Android·iOS 동기화
+npm run sync
+
+# Android / iOS 개별 동기화
+npm run sync:android
+npm run sync:ios
+
+# Android Studio / Xcode 열기
+npm run open:android
+npm run open:ios
+
+# Android 디버그 APK 빌드 (Java & Android SDK 필요)
+npm run build:android:debug
+```
+
+> **참고**: iOS 앱 빌드 및 실기기 설치는 macOS와 Xcode가 필요합니다.
+

@@ -2,13 +2,14 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>나의 헬스플랜 | 스마트 데일리 운동 트래커</title>
   
   <!-- Favicon & PWA Icons -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️‍♂️</text></svg>">
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="나의 헬스플랜" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <!-- Preconnect Fonts -->
@@ -574,12 +575,12 @@
           <h3 class="modal-title" style="margin-bottom: 8px;">📲 데이터 이동 & 백업</h3>
           
           <div class="backup-guide-box">
-            <p>💡 <strong>삼성 인터넷 ↔ 크롬 데이터 이동 안내</strong></p>
-            <p>브라우저 앱마다 저장소가 완전히 분리되어 있습니다. 기존에 쓰시던 브라우저(예: 삼성 인터넷)에서 <strong>[데이터 복사]</strong> 후 새 브라우저(예: 크롬)에서 <strong>[붙여넣고 적용]</strong>하시면 모든 운동 일지와 세트 기록이 그대로 복사됩니다!</p>
+            <p>💡 <strong>웹 ↔ 앱 / 브라우저 간 데이터 이동 안내</strong></p>
+            <p>기존 웹사이트(삼성 인터넷·크롬 등)와 설치한 앱의 저장소는 서로 분리되어 있습니다. 기존 브라우저에서 <strong>[데이터 복사]</strong> 또는 <strong>[백업 파일(.json) 다운로드]</strong> 후, 이 앱의 아래 복원란에서 <strong>[붙여넣고 적용]</strong> 또는 <strong>[파일 불러오기]</strong>를 하시면 운동 일지·세트 기록·체중·메모·추가 운동이 모두 그대로 이전됩니다!</p>
           </div>
 
           <div class="backup-action-group">
-            <h4 class="backup-sub-title">1. 기존 브라우저에서 (데이터 복사 / 내보내기)</h4>
+            <h4 class="backup-sub-title">1. 기존 브라우저 / 앱에서 (데이터 복사 / 내보내기)</h4>
             <button id="btnCopyData" type="button" class="btn btn-primary btn-block">
               📋 현재 운동 데이터 클립보드에 복사
             </button>
@@ -589,13 +590,13 @@
           </div>
 
           <div class="backup-action-group" style="margin-top: 18px;">
-            <h4 class="backup-sub-title">2. 새 브라우저에서 (데이터 붙여넣기 / 복원)</h4>
+            <h4 class="backup-sub-title">2. 새 앱 / 브라우저에서 (데이터 붙여넣기 / 복원)</h4>
             <textarea id="importTextarea" class="backup-textarea" placeholder="복사한 데이터 코드를 여기에 길게 눌러 붙여넣으세요..."></textarea>
             <button id="btnApplyImport" type="button" class="btn btn-secondary btn-block" style="margin-top: 6px;">
               📥 붙여넣은 데이터 적용하기
             </button>
             <div style="margin-top: 8px; text-align: center;">
-              <input type="file" id="importFileInput" accept=".json" class="hidden">
+              <input type="file" id="importModalFileInput" accept=".json" class="hidden">
               <button id="btnTriggerFileInput" class="btn-text-sm" type="button">
                 📂 백업 파일(.json) 직접 불러오기
               </button>

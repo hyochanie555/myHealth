@@ -916,22 +916,29 @@ function bindEvents() {
     });
   }
 
-  // 4) 백업 파일 직접 불러오기
-  const btnTriggerFileInput = document.getElementById("btnTriggerFileInput");
-  const importFileInput = document.getElementById("importFileInput");
-  if (btnTriggerFileInput && importFileInput) {
-    btnTriggerFileInput.addEventListener("click", () => importFileInput.click());
-    importFileInput.addEventListener("change", (e) => {
+  // 4) 백업 파일 직접 불러오기 (모달 & 달력 하단)
+  const bindFileImportInput = (inputEl) => {
+    if (!inputEl) return;
+    inputEl.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (evt) => {
         importAllHealthData(evt.target.result);
-        importFileInput.value = "";
+        inputEl.value = "";
       };
       reader.readAsText(file);
     });
+  };
+
+  const btnTriggerFileInput = document.getElementById("btnTriggerFileInput");
+  const importModalFileInput = document.getElementById("importModalFileInput");
+  const importFileInput = document.getElementById("importFileInput");
+  if (btnTriggerFileInput && importModalFileInput) {
+    btnTriggerFileInput.addEventListener("click", () => importModalFileInput.click());
   }
+  bindFileImportInput(importModalFileInput);
+  bindFileImportInput(importFileInput);
 }
 
 // 운동 순서 가이드 개별 선택 함수 (1단계~7단계)
@@ -3221,22 +3228,43 @@ function closeBackupModal() {
 function exportAllHealthData() {
   const exportObj = {
     app: "myHealth",
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
+    userWeight: AppState.userWeight,
+    activeRoutineKey: localStorage.getItem("myhealth_active_routine_key") || AppState.selectedDay || null,
     calendarData: AppState.calendarData || {},
     lastExerciseLogs: AppState.lastExerciseLogs || {},
     exerciseMemos: AppState.exerciseMemos || {},
-    dailyDones: {}
+    dailyDones: {},
+    customExercisesByDate: {},
+    workoutTimer: null
   };
 
   try {
+    const rawTimer = localStorage.getItem("myhealth_workout_timer");
+    if (rawTimer) {
+      try {
+        exportObj.workoutTimer = JSON.parse(rawTimer);
+      } catch (e) {
+        exportObj.workoutTimer = rawTimer;
+      }
+    }
+
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith("myhealth_done_")) {
+      if (!key) continue;
+
+      if (key.startsWith("myhealth_done_")) {
         try {
           exportObj.dailyDones[key] = JSON.parse(localStorage.getItem(key));
         } catch (e) {
           exportObj.dailyDones[key] = localStorage.getItem(key);
+        }
+      } else if (key.startsWith("myhealth_custom_ex_")) {
+        try {
+          exportObj.customExercisesByDate[key] = JSON.parse(localStorage.getItem(key));
+        } catch (e) {
+          exportObj.customExercisesByDate[key] = localStorage.getItem(key);
         }
       }
     }
@@ -3294,7 +3322,41 @@ function importAllHealthData(jsonStr) {
       }
     }
 
-    alert("🎉 데이터 복원이 성공적으로 완료되었습니다!\n운동 기록과 달력이 즉시 갱신됩니다.");
+    // 5. 날짜별 커스텀 추가 운동 복원 (v3+)
+    if (data.customExercisesByDate && typeof data.customExercisesByDate === "object") {
+      Object.keys(data.customExercisesByDate).forEach(k => {
+        const val = data.customExercisesByDate[k];
+        const valStr = typeof val === "string" ? val : JSON.stringify(val);
+        localStorage.setItem(k, valStr);
+      });
+      const todayCustom = localStorage.getItem(`myhealth_custom_ex_${AppState.todayDateStr}`);
+      if (todayCustom) {
+        try {
+          AppState.customAddedExercises = JSON.parse(todayCustom);
+        } catch (e) {}
+      }
+    }
+
+    // 6. 사용자 체중 복원 (v3+)
+    if (typeof data.userWeight === "number" && data.userWeight > 0) {
+      AppState.userWeight = data.userWeight;
+      localStorage.setItem("myhealth_user_weight", String(data.userWeight));
+      updateHeaderWeightDisplay();
+    }
+
+    // 7. 진행 중인 루틴 단계 복원 (v3+)
+    if (data.activeRoutineKey && typeof WEEKLY_ROUTINES !== "undefined" && WEEKLY_ROUTINES[data.activeRoutineKey]) {
+      AppState.selectedDay = data.activeRoutineKey;
+      localStorage.setItem("myhealth_active_routine_key", data.activeRoutineKey);
+    }
+
+    // 8. 운동 타이머 상태 복원 (v3+)
+    if (data.workoutTimer) {
+      const timerStr = typeof data.workoutTimer === "string" ? data.workoutTimer : JSON.stringify(data.workoutTimer);
+      localStorage.setItem("myhealth_workout_timer", timerStr);
+    }
+
+    alert("🎉 데이터 복원이 성공적으로 완료되었습니다!\n운동 기록, 체중, 메모, 달력이 즉시 갱신됩니다.");
     closeBackupModal();
     renderApp();
     return true;

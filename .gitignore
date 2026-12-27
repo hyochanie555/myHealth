@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+www/
+
+# Android local build artifacts
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+*.apk
+*.aab
+
+# iOS local build artifacts
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+
+# OS & editor files
+.DS_Store
+*.log

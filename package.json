@@ -1,0 +1,23 @@
+{
+  "name": "my-health-plan",
+  "version": "1.0.0",
+  "description": "나의 헬스플랜 - 스마트 데일리 운동 트래커 (Capacitor Android/iOS 앱)",
+  "private": true,
+  "scripts": {
+    "build:www": "node scripts/sync-www.js",
+    "sync": "npm run build:www && npx cap sync",
+    "sync:android": "npm run build:www && npx cap sync android",
+    "sync:ios": "npm run build:www && npx cap sync ios",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios",
+    "build:android:debug": "npm run sync:android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2"
+  }
+}
