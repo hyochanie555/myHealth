@@ -14,6 +14,9 @@ on:
       - 'package.json'
       - '.github/workflows/build-android.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build-android:
     runs-on: ubuntu-latest
@@ -50,9 +53,22 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      - name: Prepare APK file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk myHealth-v1.0.0.apk
+
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: myHealth-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: myHealth-v1.0.0.apk
           retention-days: 30
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 myHealth-v1.0.0.apk --clobber
+          else
+            gh release create v1.0.0 myHealth-v1.0.0.apk --title "나의 헬스플랜 v1.0.0 (Android APK)" --notes "Capacitor 기반 나의 헬스플랜 Android 앱입니다."
+          fi
